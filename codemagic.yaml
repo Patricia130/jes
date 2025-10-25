@@ -3,10 +3,10 @@ workflows:
     name: Build Android Release APK and AAB
     max_build_duration: 60
     environment:
-      flutter: stable
+      flutter: 3.24.3
       xcode: latest
       vars:
-        JAVA_HOME: /Library/Java/JavaVirtualMachines/zulu-11.jdk/Contents/Home
+        JAVA_HOME: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
     scripts:
       - name: Clean
         script: flutter clean
@@ -16,6 +16,7 @@ workflows:
           export PATH="$JAVA_HOME/bin:$PATH"
           java -version
           javac -version
+          flutter --version
       - name: Stop Gradle daemons and clean
         script: |
           ./gradlew -p android --stop || true
