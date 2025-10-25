@@ -8,6 +8,16 @@ workflows:
       vars:
         JAVA_HOME: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
     scripts:
+      - name: Ensure Gradle wrapper
+        script: |
+          if [ ! -f android/gradlew ]; then
+            echo "Gradle wrapper missing. Generating wrapper (8.5) under android/ ..."
+            gradle -v || true
+            gradle -p android wrapper --gradle-version 8.5 --distribution-type all
+            chmod +x android/gradlew
+          else
+            echo "Gradle wrapper found."
+          fi
       - name: Clean
         script: flutter clean
       - name: Verify Java toolchain
