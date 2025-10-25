@@ -6,10 +6,20 @@ workflows:
       flutter: stable
       xcode: latest
       vars:
-        JAVA_HOME: /usr/lib/jvm/java-11-openjdk
+        JAVA_HOME: /Library/Java/JavaVirtualMachines/zulu-11.jdk/Contents/Home
     scripts:
       - name: Clean
         script: flutter clean
+      - name: Verify Java toolchain
+        script: |
+          echo "JAVA_HOME=$JAVA_HOME"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          javac -version
+      - name: Stop Gradle daemons and clean
+        script: |
+          ./gradlew -p android --stop || true
+          ./gradlew -p android clean
       - name: Get dependencies
         script: flutter pub get
       - name: Build APK
